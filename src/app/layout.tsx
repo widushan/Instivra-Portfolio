@@ -81,6 +81,9 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  verification: {
+    google: "R0h8KvWPpMXBdcC7-WdKUtVl3R3BJoDKF34olUbh5aw",
+  },
 };
 
 export default function RootLayout({
