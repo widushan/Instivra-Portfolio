@@ -13,6 +13,8 @@ import {
   Mail,
   Phone,
   User,
+  IdCard,
+  BookOpen,
   MapPin,
   FileText,
   AlertCircle
@@ -25,8 +27,10 @@ export default function RequestInstitutePage() {
     category: "Tuition Institute",
     district: "",
     ownerName: "",
+    ownerNic: "",
     ownerEmail: "",
     ownerPhone: "",
+    estimatedClasses: "",
     studentCount: "100 - 500 Students",
   });
 
@@ -55,7 +59,13 @@ export default function RequestInstitutePage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.instituteName || !formData.ownerName || !formData.ownerEmail || !formData.ownerPhone) {
+    if (
+      !formData.instituteName ||
+      !formData.ownerName ||
+      !formData.ownerNic ||
+      !formData.ownerEmail ||
+      !formData.ownerPhone
+    ) {
       setErrorMessage("Please fill in all required fields.");
       return;
     }
@@ -244,6 +254,24 @@ export default function RequestInstitutePage() {
                     </div>
                   </div>
 
+                  {/* Administrator NIC No */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-dark-forest uppercase tracking-wider">
+                      Administrator NIC No <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative">
+                      <IdCard className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. 199512345678 or 951234567V"
+                        value={formData.ownerNic}
+                        onChange={(e) => setFormData({ ...formData, ownerNic: e.target.value })}
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 text-sm text-dark-forest transition-colors"
+                      />
+                    </div>
+                  </div>
+
                   {/* Business Email */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-bold text-dark-forest uppercase tracking-wider">
@@ -276,6 +304,25 @@ export default function RequestInstitutePage() {
                         placeholder="+94 77 123 4567"
                         value={formData.ownerPhone}
                         onChange={(e) => setFormData({ ...formData, ownerPhone: e.target.value })}
+                        className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 text-sm text-dark-forest transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Estimated No of Classes */}
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-bold text-dark-forest uppercase tracking-wider">
+                      Estimated No of Classes
+                    </label>
+                    <div className="relative">
+                      <BookOpen className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5" />
+                      <input
+                        type="number"
+                        min={1}
+                        step={1}
+                        placeholder="e.g. 15"
+                        value={formData.estimatedClasses}
+                        onChange={(e) => setFormData({ ...formData, estimatedClasses: e.target.value })}
                         className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 text-sm text-dark-forest transition-colors"
                       />
                     </div>
@@ -373,8 +420,10 @@ export default function RequestInstitutePage() {
                     category: "Tuition Institute",
                     district: "",
                     ownerName: "",
+                    ownerNic: "",
                     ownerEmail: "",
                     ownerPhone: "",
+                    estimatedClasses: "",
                     studentCount: "100 - 500 Students",
                   });
                   setLogoPreview(null);
