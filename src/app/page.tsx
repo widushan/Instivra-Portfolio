@@ -7,10 +7,12 @@ import HowItWorks from "@/components/HowItWorks";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
 import CtaBanner from "@/components/CtaBanner";
+import HomeJsonLd from "@/components/HomeJsonLd";
 
 export default function HomePage() {
   return (
     <>
+      <HomeJsonLd />
       <HeroSection />
       <BentoFeatures />
       <RolesSection />

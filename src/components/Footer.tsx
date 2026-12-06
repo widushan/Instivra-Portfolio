@@ -35,7 +35,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-serif text-lg font-semibold text-white tracking-wide">Platform</h4>
+            <h2 className="font-serif text-lg font-semibold text-white tracking-wide">Platform</h2>
             <ul className="space-y-2.5 text-sm text-brand-100/70">
               <li>
                 <Link href="/#features" className="hover:text-brand-400 transition-colors">
@@ -67,7 +67,7 @@ export default function Footer() {
 
           {/* Role Solutions */}
           <div className="space-y-4">
-            <h4 className="font-serif text-lg font-semibold text-white tracking-wide">Who It Serves</h4>
+            <h2 className="font-serif text-lg font-semibold text-white tracking-wide">Who It Serves</h2>
             <ul className="space-y-2.5 text-sm text-brand-100/70">
               <li>
                 <span className="text-white font-medium block">Institute Owners</span>
@@ -86,7 +86,7 @@ export default function Footer() {
 
           {/* Contact & Request */}
           <div className="space-y-4">
-            <h4 className="font-serif text-lg font-semibold text-white tracking-wide">Get Started</h4>
+            <h2 className="font-serif text-lg font-semibold text-white tracking-wide">Get Started</h2>
             <p className="text-xs text-brand-100/70 leading-relaxed">
               Ready to modernize your institute? Submit your institute registration request now.
             </p>

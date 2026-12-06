@@ -116,7 +116,7 @@ export default function DashboardPreview() {
               {/* Class Management Snapshot Table */}
               <div className="rounded-2xl border border-gray-100 overflow-hidden">
                 <div className="p-4 bg-gray-50 flex items-center justify-between border-b border-gray-100">
-                  <h4 className="font-serif text-sm font-bold text-dark-forest">Ongoing Classes & Assigned Teachers</h4>
+                  <h3 className="font-serif text-sm font-bold text-dark-forest">Ongoing Classes & Assigned Teachers</h3>
                   <span className="text-xs font-semibold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">
                     Live Schedules
                   </span>
@@ -163,7 +163,7 @@ export default function DashboardPreview() {
             <div className="p-6 sm:p-10 space-y-8 animate-in fade-in duration-300">
               <div className="flex items-center justify-between p-4 rounded-2xl bg-brand-50 border border-brand-200">
                 <div>
-                  <h4 className="font-serif text-base font-bold text-dark-forest">Welcome back, Dr. Nihal Fernando</h4>
+                  <h3 className="font-serif text-base font-bold text-dark-forest">Welcome back, Dr. Nihal Fernando</h3>
                   <p className="text-xs text-dark-muted mt-0.5">3 Classes assigned this week • 420 active students</p>
                 </div>
                 <button className="px-4 py-2 rounded-xl bg-brand-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs">
@@ -219,7 +219,7 @@ export default function DashboardPreview() {
             <div className="p-6 sm:p-10 space-y-8 animate-in fade-in duration-300">
               <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-between">
                 <div>
-                  <h4 className="font-serif text-base font-bold text-dark-forest">Student Portal: Kavindu Perera</h4>
+                  <h3 className="font-serif text-base font-bold text-dark-forest">Student Portal: Kavindu Perera</h3>
                   <p className="text-xs text-dark-muted mt-0.5">Enrolled in 2 Subjects • Zero Distraction Environment</p>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-emerald-100 text-brand-700 text-xs font-semibold border border-emerald-200">

@@ -85,10 +85,10 @@ export default function TestimonialsSection() {
                   {test.avatarInitials}
                 </div>
                 <div>
-                  <h4 className="font-serif text-sm font-bold text-dark-forest flex items-center gap-1.5">
+                  <h3 className="font-serif text-sm font-bold text-dark-forest flex items-center gap-1.5">
                     {test.name}
                     <CheckCircle2 className="w-3.5 h-3.5 text-brand-500" />
-                  </h4>
+                  </h3>
                   <div className="text-[11px] text-brand-600 font-semibold">{test.role}</div>
                   <div className="text-[10px] text-dark-muted">{test.institute}</div>
                 </div>
