@@ -20,6 +20,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "Features", href: "/#features" },
     { name: "Roles", href: "/#roles" },
+    { name: "Pricing", href: "/#pricing" },
     { name: "How It Works", href: "/#how-it-works" },
     { name: "Communication", href: "/#communication" },
     { name: "Testimonials", href: "/#testimonials" },
