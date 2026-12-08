@@ -34,6 +34,7 @@ export default function RequestInstitutePage() {
     studentCount: "100 - 500 Students",
   });
 
+  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const [logoName, setLogoName] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -48,6 +49,7 @@ export default function RequestInstitutePage() {
         return;
       }
       setErrorMessage("");
+      setLogoFile(file);
       setLogoName(file.name);
       const reader = new FileReader();
       reader.onloadend = () => {
@@ -57,7 +59,7 @@ export default function RequestInstitutePage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (
       !formData.instituteName ||
@@ -72,11 +74,58 @@ export default function RequestInstitutePage() {
     setErrorMessage("");
     setIsSubmitting(true);
 
-    // Simulate async submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const apiBaseUrl = (
+        process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
+      ).replace(/\/+$/, "");
+
+      const payload = new FormData();
+      payload.append("instituteName", formData.instituteName.trim());
+      payload.append("category", formData.category);
+      if (formData.district.trim()) payload.append("district", formData.district.trim());
+      if (formData.instituteDescription.trim()) {
+        payload.append("instituteDescription", formData.instituteDescription.trim());
+      }
+      payload.append("ownerName", formData.ownerName.trim());
+      payload.append("ownerNic", formData.ownerNic.trim());
+      payload.append("ownerEmail", formData.ownerEmail.trim());
+      payload.append("ownerPhone", formData.ownerPhone.trim());
+      if (formData.estimatedClasses !== "") {
+        payload.append("estimatedClasses", String(formData.estimatedClasses));
+      }
+      if (formData.studentCount) payload.append("studentCount", formData.studentCount);
+      if (logoFile) payload.append("logo", logoFile);
+
+      const response = await fetch(`${apiBaseUrl}/api/v1/public/institute-submissions`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: payload,
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const firstFieldError = result?.errors
+          ? Object.values(result.errors).flat()[0]
+          : null;
+        setErrorMessage(
+          (typeof firstFieldError === "string" && firstFieldError) ||
+            result?.message ||
+            "Failed to submit institute request. Please check your details and try again."
+        );
+        return;
+      }
+
       setSubmitted(true);
-    }, 1200);
+    } catch {
+      setErrorMessage(
+        "Unable to reach the Instivra backend server. Make sure the Laravel server is running at http://127.0.0.1:8000."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -426,6 +475,7 @@ export default function RequestInstitutePage() {
                     estimatedClasses: "",
                     studentCount: "100 - 500 Students",
                   });
+                  setLogoFile(null);
                   setLogoPreview(null);
                   setLogoName("");
                 }}
