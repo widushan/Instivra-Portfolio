@@ -116,7 +116,21 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-brand-200/50 gap-4">
-          <p>© {new Date().getFullYear()} Instivra. All rights reserved.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
+            <p>© {new Date().getFullYear()} Instivra. All rights reserved.</p>
+            <span className="hidden sm:inline text-brand-200/30">&bull;</span>
+            <p>
+              Developed by{" "}
+              <a
+                href="https://pasindu-widushan.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-200/70 hover:text-brand-300 transition-colors"
+              >
+                PASINDU K.W
+              </a>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-brand-300 transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-brand-300 transition-colors">Terms of Service</a>
