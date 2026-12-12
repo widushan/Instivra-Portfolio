@@ -56,3 +56,12 @@ body {
 .cta-gradient {
   background: linear-gradient(135deg, #0F2A24 0%, #164238 60%, #1FBF84 100%);
 }
+
+/* Hide scrollbars on horizontal mobile card carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

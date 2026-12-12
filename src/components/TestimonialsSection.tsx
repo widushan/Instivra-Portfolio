@@ -1,4 +1,5 @@
 import { Star, Quote, CheckCircle2 } from "lucide-react";
+import ResponsiveCardCarousel from "@/components/ResponsiveCardCarousel";
 
 export default function TestimonialsSection() {
   const testimonials = [
@@ -52,12 +53,17 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        {/* 3 Testimonials Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* 3 Testimonials Cards Grid (Desktop) / Auto & Arrow Horizontal Carousel (<768px) */}
+        <ResponsiveCardCarousel
+          ariaLabel="Institute leader and educator testimonials"
+          desktopBreakpoint="md"
+          desktopGridClassName="md:grid md:grid-cols-3 md:gap-8"
+          autoPlayInterval={4600}
+        >
           {testimonials.map((test, idx) => (
             <div
               key={idx}
-              className="rounded-3xl p-8 bg-white border border-brand-100 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 relative"
+              className="h-full rounded-3xl p-7 sm:p-8 bg-white border border-brand-100 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1 relative"
             >
               {/* Quote Icon watermark */}
               <div className="absolute top-6 right-6 text-brand-100 group-hover:text-brand-200 transition-colors pointer-events-none">
@@ -95,7 +101,7 @@ export default function TestimonialsSection() {
               </div>
             </div>
           ))}
-        </div>
+        </ResponsiveCardCarousel>
 
       </div>
     </section>

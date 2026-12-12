@@ -1,5 +1,6 @@
 import { ClipboardCheck, KeyRound, UserPlus2, Rocket, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import ResponsiveCardCarousel from "@/components/ResponsiveCardCarousel";
 
 export default function HowItWorks() {
   const steps = [
@@ -66,14 +67,19 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        {/* 4 Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        {/* 4 Steps Grid (Desktop) / Auto & Arrow Horizontal Carousel (<768px) */}
+        <ResponsiveCardCarousel
+          ariaLabel="How Instivra works in 4 steps"
+          desktopBreakpoint="md"
+          desktopGridClassName="md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 relative"
+          autoPlayInterval={4000}
+        >
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
               <div
                 key={idx}
-                className={`rounded-3xl p-7 border ${step.bgColor} ${step.borderColor} shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1.5`}
+                className={`h-full rounded-3xl p-7 border ${step.bgColor} ${step.borderColor} shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1.5`}
               >
                 <div>
                   {/* Step Number & Icon */}
@@ -104,7 +110,7 @@ export default function HowItWorks() {
               </div>
             );
           })}
-        </div>
+        </ResponsiveCardCarousel>
 
         {/* Action Link below */}
         <div className="mt-14 text-center">

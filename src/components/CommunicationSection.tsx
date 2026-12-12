@@ -11,6 +11,7 @@ import {
   Receipt,
   UserCheck
 } from "lucide-react";
+import ResponsiveCardCarousel from "@/components/ResponsiveCardCarousel";
 
 export default function CommunicationSection() {
   const commMatrix = [
@@ -120,13 +121,18 @@ export default function CommunicationSection() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ResponsiveCardCarousel
+            ariaLabel="Channel access matrix"
+            desktopBreakpoint="md"
+            desktopGridClassName="md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6"
+            autoPlayInterval={4000}
+          >
             {commMatrix.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div
                   key={idx}
-                  className="rounded-3xl p-6 bg-[#FAFCFB] border border-brand-100 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+                  className="h-full rounded-3xl p-6 bg-[#FAFCFB] border border-brand-100 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
@@ -158,12 +164,12 @@ export default function CommunicationSection() {
                 </div>
               );
             })}
-          </div>
+          </ResponsiveCardCarousel>
         </div>
 
         {/* Real-time Notification Engine */}
-        <div className="mt-20 rounded-3xl bg-surface-mint p-8 sm:p-12 border border-brand-200/80">
-          <div className="max-w-2xl mb-10">
+        <div className="mt-20 rounded-3xl bg-surface-mint p-6 sm:p-10 md:p-12 border border-brand-200/80">
+          <div className="max-w-2xl mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-brand-800 text-xs font-bold uppercase tracking-wider border border-brand-200 mb-3">
               <Bell className="w-3.5 h-3.5 text-brand-600 animate-bounce" />
               <span>Instant Event Triggers</span>
@@ -176,33 +182,40 @@ export default function CommunicationSection() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ResponsiveCardCarousel
+            ariaLabel="Automatic notification triggers"
+            desktopBreakpoint="md"
+            desktopGridClassName="md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6"
+            autoPlayInterval={4400}
+          >
             {notificationTriggers.map((trig, tIdx) => {
               const Icon = trig.icon;
               return (
                 <div
                   key={tIdx}
-                  className="rounded-2xl p-6 bg-white border border-brand-100 shadow-sm hover:shadow-md transition-shadow"
+                  className="h-full rounded-2xl p-6 bg-white border border-brand-100 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
                 >
-                  <div className={`w-10 h-10 rounded-xl ${trig.color} text-white flex items-center justify-center mb-4 shadow-sm`}>
-                    <Icon className="w-5 h-5" />
+                  <div>
+                    <div className={`w-10 h-10 rounded-xl ${trig.color} text-white flex items-center justify-center mb-4 shadow-sm`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 block mb-1">
+                      {trig.recipient}
+                    </span>
+                    <h4 className="font-serif text-base font-bold text-dark-forest mb-2">
+                      {trig.title}
+                    </h4>
+                    <p className="text-xs text-dark-muted leading-relaxed">
+                      {trig.description}
+                    </p>
                   </div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 block mb-1">
-                    {trig.recipient}
-                  </span>
-                  <h4 className="font-serif text-base font-bold text-dark-forest mb-2">
-                    {trig.title}
-                  </h4>
-                  <p className="text-xs text-dark-muted leading-relaxed">
-                    {trig.description}
-                  </p>
                   <div className="mt-4 pt-3 border-t border-gray-100 text-[10px] text-dark-muted italic">
                     Trigger: {trig.trigger}
                   </div>
                 </div>
               );
             })}
-          </div>
+          </ResponsiveCardCarousel>
         </div>
 
       </div>

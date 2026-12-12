@@ -13,6 +13,7 @@ import {
   Rocket,
   Crown,
 } from "lucide-react";
+import ResponsiveCardCarousel from "@/components/ResponsiveCardCarousel";
 
 interface PricingPlan {
   id: string;
@@ -164,8 +165,14 @@ export default function PricingSection() {
           </div>
         </div>
 
-        {/* 3 Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
+        {/* 3 Pricing Cards (Desktop Grid / Auto & Arrow Horizontal Carousel on Small & Tablet Screens) */}
+        <ResponsiveCardCarousel
+          ariaLabel="Instivra pricing plans"
+          desktopBreakpoint="lg"
+          desktopGridClassName="lg:grid lg:grid-cols-3 lg:gap-8 lg:items-stretch"
+          trackClassName="pt-6 pb-4 lg:pt-0 lg:pb-0"
+          autoPlayInterval={4800}
+        >
           {plans.map((plan) => {
             const Icon = plan.icon;
             const isFeatured = Boolean(plan.highlighted);
@@ -175,7 +182,7 @@ export default function PricingSection() {
             return (
               <div
                 key={plan.id}
-                className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`h-full relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   isFeatured
                     ? "bg-dark-forest text-white border-2 border-brand-500/60 shadow-float lg:-translate-y-4 ring-4 ring-brand-500/10"
                     : "bg-white text-dark-forest border border-brand-100 shadow-card hover:shadow-float hover:-translate-y-1"
@@ -368,7 +375,7 @@ export default function PricingSection() {
               </div>
             );
           })}
-        </div>
+        </ResponsiveCardCarousel>
 
         {/* Bottom Trust Note */}
         <div className="mt-12 text-center">
