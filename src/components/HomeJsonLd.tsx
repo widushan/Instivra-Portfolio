@@ -1,13 +1,33 @@
 import { FAQS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
+const HOME_URL = `${SITE_URL}/`;
+
 export default function HomeJsonLd() {
   const structuredData = [
     {
       "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      alternateName: [
+        "Instivra Platform",
+        "Instivra Class Management",
+        "instivra.vercel.app",
+      ],
+      url: HOME_URL,
+      description: SITE_DESCRIPTION,
+      inLanguage: "en",
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "Organization",
       name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/images/instivra-logo.png`,
+      alternateName: "Instivra — Smart Institute Management",
+      url: HOME_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/instivra-logo.png`,
+      },
+      sameAs: ["https://github.com/widushan/Instivra-Portfolio"],
       description: SITE_DESCRIPTION,
       contactPoint: [
         {
@@ -22,20 +42,20 @@ export default function HomeJsonLd() {
     },
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: SITE_URL,
-      description: SITE_DESCRIPTION,
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: SITE_NAME,
       alternateName: SITE_TITLE,
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
-      url: SITE_URL,
+      url: HOME_URL,
       description: SITE_DESCRIPTION,
+      offers: {
+        "@type": "AggregateOffer",
+        lowPrice: "3900",
+        highPrice: "24900",
+        priceCurrency: "LKR",
+        offerCount: "3",
+      },
       featureList: [
         "Role-based portals for Institute Admin, Teacher, and Student",
         "Automated class scheduling and teacher assignment",
